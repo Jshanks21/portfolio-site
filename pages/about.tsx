@@ -16,7 +16,7 @@ export default function About() {
           <div className="about-arch">
             <picture>
               <source type="image/avif" srcSet="/img/portrait-420.avif 420w, /img/portrait-640.avif 640w" sizes="(max-width: 720px) 60vw, 300px" />
-              <img src="/img/portrait-420.webp" srcSet="/img/portrait-420.webp 420w, /img/portrait-640.webp 640w" sizes="(max-width: 720px) 60vw, 300px" width={420} height={629} alt={`${site.name}, smiling, in a white T-shirt`} decoding="async" />
+              <img src="/img/portrait-420.webp" srcSet="/img/portrait-420.webp 420w, /img/portrait-640.webp 640w" sizes="(max-width: 720px) 60vw, 300px" width={420} height={629} alt={`${site.name}, smiling, in a white T-shirt`} {...{ fetchpriority: 'high' }} />
             </picture>
           </div>
           <p style={{ fontSize: 21 }}>{site.summary}</p>

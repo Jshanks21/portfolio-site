@@ -11,12 +11,12 @@ export default function Projects() {
         <div className="wrap"><h1 className="display">{site.sections.projects}</h1></div>
       </section>
       <div className="wrap prose">
-        {site.projects.map((p) => (
+        {site.projects.map((p, idx) => (
           <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] ? ' has-img' : ''}`} style={{ scrollMarginTop: 90 }}>
             {PROJECT_IMAGES[p.title] && (
               <picture className="proj-img">
                 <source type="image/avif" srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.avif 640w, /img/${PROJECT_IMAGES[p.title]}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
-                <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={`${p.title}, a screenshot`} loading="lazy" decoding="async" />
+                <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={`${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
               </picture>
             )}
             <div className="proj-text">

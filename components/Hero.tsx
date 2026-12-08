@@ -40,7 +40,6 @@ export function Hero() {
               height={959}
               alt={`${site.name}, smiling, in a white T-shirt`}
               {...{ fetchpriority: 'high' }}
-              decoding="async"
             />
           </picture>
         </div>
