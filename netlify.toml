@@ -1,0 +1,6 @@
+# Next's /_next/static files have content hashes in their names, so they never change: cache them for a year.
+# (The default here was max-age=0, so fonts were fetched again on every page.)
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
