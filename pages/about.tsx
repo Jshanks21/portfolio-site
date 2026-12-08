@@ -1,3 +1,4 @@
+import Head from 'next/head'
 import { Shell } from '@/components/Shell'
 import { Contact } from '@/components/Contact'
 import { site } from '@/content/site'
@@ -14,6 +15,10 @@ export default function About() {
       <div className="wrap prose">
         <div className="about-intro">
           <div className="about-arch">
+            <Head>
+              {/* The portrait is this page's largest paint: ask for it before the fonts (as the home hero does). */}
+              <link rel="preload" as="image" type="image/avif" href="/img/portrait-420.avif" {...{ imagesrcset: '/img/portrait-420.avif 420w, /img/portrait-640.avif 640w', imagesizes: '(max-width: 720px) 60vw, 300px', fetchpriority: 'high' }} />
+            </Head>
             <picture>
               <source type="image/avif" srcSet="/img/portrait-420.avif 420w, /img/portrait-640.avif 640w" sizes="(max-width: 720px) 60vw, 300px" />
               <img src="/img/portrait-420.webp" srcSet="/img/portrait-420.webp 420w, /img/portrait-640.webp 640w" sizes="(max-width: 720px) 60vw, 300px" width={420} height={629} alt={`${site.name}, smiling, in a white T-shirt`} {...{ fetchpriority: 'high' }} />
