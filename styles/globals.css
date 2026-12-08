@@ -71,8 +71,15 @@ a { color: inherit; }
   .site-head .head-mail { padding: 7px 12px; font-size: 14px; }
   .site-head nav ul { gap: 14px; }
 }
+/* Phones: every page link stays in the header (docs/JUDGES.md checks it); the name shortens to initials. */
+.brand-short { display: none; }
 @media (max-width: 430px) {
-  .site-head nav .nav-resume { display: none; }
+  .brand-full { display: none; }
+  .brand-short { display: inline; font-family: var(--font-display), var(--font-body); font-variation-settings: 'wdth' 150; font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+  .site-head nav ul { gap: 12px; }
+  .site-head nav a { font-size: 14px; }
+  .site-head nav a:not(.btn) { display: inline-block; padding-block: 12px; }
+  .site-head .head-mail { padding: 7px 11px; font-size: 13.5px; }
 }
 
 /* ===== Hero: direction C, and the hand-off into the office ===== */

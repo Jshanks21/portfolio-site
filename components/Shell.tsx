@@ -35,7 +35,10 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-head on-dark">
         <div className="wrap">
-          <Link className="brand" href="/">{site.name}</Link>
+          <Link className="brand" href="/" aria-label={`${site.name}, home`}>
+            <span className="brand-full" aria-hidden="true">{site.name}</span>
+            <span className="brand-short" aria-hidden="true">{site.name.split(' ').map((w) => w[0]).join('')}</span>
+          </Link>
           <nav aria-label="Main">
             <ul>
               {NAV.map((n) => (

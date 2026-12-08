@@ -49,5 +49,9 @@ A miss is reported as a miss.
   Bar: 95 or better in all four categories; largest paint under 1.5 s. SEO on the preview is capped by
   Netlify's noindex header, so SEO is also run on a local production build.
 - axe-core, WCAG 2.2 AA: 0 violations on every page at both widths.
+- Header links (added Dec 8, after Resume was found hidden on phones): `scripts/check-nav.mjs <url>` must print
+  PASS. Projects, About and Resume are visible in the header on `/`, `/projects`, `/about` and `/resume` at
+  360, 390, 430 and 1440 px wide, at the top and after scrolling, and no page scrolls sideways. ("Email me" in
+  the header may hide only while the home hero's own button is on screen.)
 - Five-second test, proxy: five fresh agents see only the phone first screen and answer "What does this
   person do, and who for?"; pass at 4 of 5. The real test with five people is the owner's to run.
