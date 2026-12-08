@@ -2,47 +2,61 @@ import Head from 'next/head'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { site } from '@/content/site'
+import { display } from '@/lib/fonts'
+import { mailHref } from '@/lib/mail'
 
-// Page frame for the skeleton: title, the four-page nav, and the contact footer. No styling yet (SOQ-145).
 const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
 ]
+const SITE_URL = 'https://luisegea.com'
 
-type ShellProps = { title?: string; children: ReactNode }
+type ShellProps = { title?: string; path?: string; children: ReactNode; headExtra?: ReactNode }
 
-export function Shell({ title, children }: ShellProps) {
+// Page frame: meta, skip link, header over the cobalt top, footer. Words come from content/site.ts.
+export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
   const fullTitle = title ? `${title} · ${site.name}` : site.meta.title
   return (
-    <>
+    <div className={display.variable}>
       <Head>
         <title>{fullTitle}</title>
         <meta name="description" content={site.meta.description} />
+        <link rel="canonical" href={`${SITE_URL}${path}`} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={site.meta.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE_URL}${path}`} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#1f3bff" />
+        {headExtra}
       </Head>
-      <div className="mx-auto max-w-3xl p-6">
-        <header>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site-head on-dark">
+        <div className="wrap">
+          <Link className="brand" href="/">{site.name}</Link>
           <nav aria-label="Main">
-            <ul className="flex gap-4">
+            <ul>
               {NAV.map((n) => (
-                <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
+                <li key={n.href} className="nav-text"><Link href={n.href}>{n.label}</Link></li>
               ))}
+              <li><a className="btn btn-outline" href={mailHref()}>{site.buttons.email}</a></li>
             </ul>
           </nav>
-        </header>
-        <main className="py-8">{children}</main>
-        <footer>
-          <h2>{site.sections.contact}</h2>
-          <p>{site.sections.contactLine}</p>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <ul>
-            {site.links.map((l) => (
-              <li key={l.href}><a href={l.href} aria-label={l.label}>{l.text}</a></li>
+        </div>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="site-foot on-dark">
+        <div className="wrap">
+          <span>{site.name} · {site.location}</span>
+          <span>
+            {site.links.map((l, i) => (
+              <span key={l.href}>{i > 0 ? ' · ' : ''}<a href={l.href}>{l.label}</a></span>
             ))}
-          </ul>
-        </footer>
-      </div>
-    </>
+          </span>
+        </div>
+      </footer>
+    </div>
   )
 }

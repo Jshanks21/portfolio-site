@@ -1,41 +1,32 @@
-import Link from 'next/link'
 import { Shell } from '@/components/Shell'
+import { Hero } from '@/components/Hero'
+import { Office } from '@/components/Office'
+import { Statement } from '@/components/Statement'
+import { Figures } from '@/components/Figures'
+import { ProjectCards } from '@/components/ProjectCards'
+import { Contact } from '@/components/Contact'
 import { site } from '@/content/site'
-import { slug } from '@/lib/slug'
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: 'https://luisegea.com',
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV', addressCountry: 'US' },
+  sameAs: site.links.map((l) => l.href),
+}
 
 export default function Home() {
   return (
-    <Shell>
-      <section>
-        <h1>{site.name}</h1>
-        <p>{site.role}</p>
-        <p>{site.location}</p>
-        <p>{site.summary}</p>
-        <p className="flex gap-4">
-          <a href={`mailto:${site.email}`}>{site.buttons.email}</a>
-          <a href={site.resumePdf}>{site.buttons.resume}</a>
-          <Link href="/projects">{site.buttons.projects}</Link>
-        </p>
-      </section>
-      <section>
-        <h2>{site.sections.numbers}</h2>
-        <ul>
-          {site.figures.map((f) => (
-            <li key={f.label}>
-              <strong>{f.value}</strong> {f.label} <small>({f.source})</small>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h2>{site.sections.projects}</h2>
-        <ul>
-          {site.projects.slice(0, 3).map((p) => (
-            <li key={p.title}><Link href={`/projects#${slug(p.title)}`}>{p.title}</Link> <small>{p.when}</small></li>
-          ))}
-        </ul>
-      </section>
+    <Shell headExtra={<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />}>
+      <Hero />
+      <Office />
+      <Statement />
+      <Figures />
+      <ProjectCards />
+      <Contact />
     </Shell>
   )
 }
-
