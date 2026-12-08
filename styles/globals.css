@@ -98,6 +98,8 @@ a { color: inherit; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .handoff { height: 175svh; view-timeline: --handoff block; }
+    /* The office rises into the last part of the move, so the opened arch is never an empty screen. */
+    .handoff + .office { position: relative; margin-top: -55svh; padding-top: 30svh; background: linear-gradient(to bottom, transparent 0, var(--cobalt-deep) 30svh); }
     .stage { position: sticky; top: 0; animation: stage-deep linear both; animation-timeline: --handoff; animation-range: contain 0% contain 100%; animation-duration: 1ms; }
     .arch { animation: arch-open linear both; animation-timeline: --handoff; animation-range: contain 0% contain 100%; animation-duration: 1ms; }
     .arch img { animation: portrait-out linear both; animation-timeline: --handoff; animation-range: contain 0% contain 100%; animation-duration: 1ms; }
