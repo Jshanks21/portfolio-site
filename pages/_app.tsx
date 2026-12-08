@@ -20,7 +20,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Head>
         <title>LFG!</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Luis Egea Personal Website | Next.js + Tailwind CSS" />
+        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className={`${montserrat.variable} font-mont bg-light dark:bg-dark w-full min-h-screen text-xl`}>

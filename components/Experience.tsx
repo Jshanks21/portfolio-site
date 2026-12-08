@@ -64,13 +64,13 @@ const Experience = () => {
             company='Alpha Search'
             time='2023-Present'
             address='Remote'
-            work='I operate a small dev shop that specializes in performant crypto & blockchain applications. We focus on Ethereum and Layer 2 chains like Base, Optimism, Polygon, and Arbitrum. Our mission is to provide high quality, secure, and fast products that are easy to use.'
+            work='Since 2025 I build AI agent systems for small businesses: content operations, lead research and internal tools.'
           />
           <Details
-            position='Founder | Blockchain Developer'
+            position='COO & Software Engineer'
             company='MintGate'
             companyLink='https://mintgate.app/'
-            time='2020-2023'
+            time='2020-2024'
             address='Remote'
             work='Worked on a team responsible for developing new features for MintGate, a token gating platform & NFT marketplace. Developed new features that allow users to create their own NFTs to token gate their content.'
           />
