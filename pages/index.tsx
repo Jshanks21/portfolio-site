@@ -1,64 +1,41 @@
-import Layout from '@/components/Layout'
-import Image from 'next/image'
 import Link from 'next/link'
-import { LinkArrow } from '@/components/Icons'
-import heroPic from '@/public/images/profile/hero-lasers2.png'
-import AnimatedText from '@/components/AnimatedText'
-import HireMe from '@/components/HireMe'
-import Head from 'next/head'
-import TransitionEffect from '@/components/TransitionEffect'
+import { Shell } from '@/components/Shell'
+import { site } from '@/content/site'
+import { slug } from '@/lib/slug'
 
 export default function Home() {
   return (
-    <>
-      <Head>
-        <title>Luis Egea | Home</title>
-        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
-      </Head>
-      <TransitionEffect />
-      <main className='flex items-center w-full text-dark min-h-screen dark:text-light'>
-
-        <Layout className='pt-8 lg:pt-0'>
-          <div className='flex items-center justify-between w-full flex-col lg:flex-row'>
-
-            <div className='w-full lg:w-1/2 xl:mr-16'>
-              <Image
-                src={heroPic}
-                alt="Alpha Innovations"
-                className='w-full h-auto rounded-[20%] md:hidden lg:block' 
-                priority
-                sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw'
-              />
-            </div>
-            <div className='w-full flex flex-col items-center self-center text-center lg:w-1/2 '>
-              <AnimatedText text='Turning Vision Into Reality With Code And Design.' className='!text-3xl !text-center sm:!text-4xl md:!text-5xl lg:!text-6xl lg:!text-left xl:!text-5xl 2xl:!text-6xl' />
-              <p className='my-4 text-sm lg:text-xl font-medium lg:text-left'>
-                I build AI agent systems that do real work: they do the task, log what they did, and hand the result to a person to approve. My own work runs on them every day.
-              </p>
-              <div className='flex items-center mt-2 self-center lg:self-start'>
-                <Link
-                  href='/resume.pdf'
-                  target='_blank'
-                  className='flex items-center justify-center p-2 lg:p-6 px-4 lg:py-2 lg:mr-4 text-base lg:text-lg font-medium text-light bg-dark rounded-md hover:bg-light hover:text-dark border-2 border-solid border-transparent hover:border-dark dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light'
-                  download={true}
-                >
-                  Resume
-                  <LinkArrow className='w-5 ml-1' />
-                </Link>
-                <a
-                  href='mailto:luis@alphasearch.tech'
-                  target='_blank'
-                  className='ml-4 text-base lg:text-lg font-medium text-dark underline dark:text-light'
-                >
-                  Contact
-                </a>
-              </div>
-            </div>
-          </div>
-        </Layout>
-
-        <HireMe />
-      </main>
-    </>
+    <Shell>
+      <section>
+        <h1>{site.name}</h1>
+        <p>{site.role}</p>
+        <p>{site.location}</p>
+        <p>{site.summary}</p>
+        <p className="flex gap-4">
+          <a href={`mailto:${site.email}`}>{site.buttons.email}</a>
+          <a href={site.resumePdf}>{site.buttons.resume}</a>
+          <Link href="/projects">{site.buttons.projects}</Link>
+        </p>
+      </section>
+      <section>
+        <h2>{site.sections.numbers}</h2>
+        <ul>
+          {site.figures.map((f) => (
+            <li key={f.label}>
+              <strong>{f.value}</strong> {f.label} <small>({f.source})</small>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>{site.sections.projects}</h2>
+        <ul>
+          {site.projects.slice(0, 3).map((p) => (
+            <li key={p.title}><Link href={`/projects#${slug(p.title)}`}>{p.title}</Link> <small>{p.when}</small></li>
+          ))}
+        </ul>
+      </section>
+    </Shell>
   )
 }
+

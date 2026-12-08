@@ -2,21 +2,5 @@
 @tailwind components;
 @tailwind utilities;
 
-.tooltip {
-  @apply invisible absolute;
-}
-
-.has-tooltip:hover .tooltip {
-  @apply visible z-50;
-}
-
-/* For Webkit-based browsers (Chrome, Safari and Opera) */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* For IE, Edge and Firefox */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-}
+/* Skeleton only (SOQ-145). The look Luis picks replaces this. */
+body { font-family: system-ui, sans-serif; line-height: 1.5; }
