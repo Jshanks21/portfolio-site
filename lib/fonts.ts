@@ -1,4 +1,4 @@
-import { Anybody, Archivo } from 'next/font/google'
+import { Anybody } from 'next/font/google'
 
 // The display voice (chosen by a three-font test on Dec 8: Archivo, Anybody, Unbounded). Self-hosted at build time.
 export const display = Anybody({
@@ -10,14 +10,6 @@ export const display = Anybody({
   variable: '--font-display',
 })
 
-// The body voice (the plan's pick, kept after a side-by-side with Segoe UI, Dec 8): the same everywhere,
-// where the system stack is Segoe UI on Windows, SF on a Mac and DejaVu on Linux.
-export const body = Archivo({
-  subsets: ['latin'],
-  // swap, not preloaded. Dec 8: with a preload, the 34 KB font loaded next to the 14 KB portrait and largest
-  // paint went over 1.5 s; with "optional" and no preload, three reviewers saw it never render on a first visit.
-  // swap shows the size-matched fallback first, then Archivo; the fallback's metrics keep the shift small.
-  display: 'swap',
-  preload: false,
-  variable: '--font-body-face',
-})
+// Body text uses the system font stack (Segoe UI on Windows, SF on a Mac), on evidence from Dec 8. Archivo was
+// tried three ways on the preview: preloaded, it pushed the largest paint past 1.5 s; "optional" without a
+// preload, three reviewers saw it never render; "swap" without a preload, it shifted /resume (CLS 0.215).

@@ -35,7 +35,7 @@ body {
   overflow-x: clip;
 }
 a { color: inherit; }
-.font-root, .font-root button { font-family: var(--font-body-face), var(--font-body); }
+.font-root button { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .on-dark :focus-visible { outline-color: var(--signal); }
 

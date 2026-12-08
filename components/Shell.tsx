@@ -2,7 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { site } from '@/content/site'
-import { body, display } from '@/lib/fonts'
+import { display } from '@/lib/fonts'
 import { mailHref } from '@/lib/mail'
 
 const NAV = [
@@ -18,7 +18,7 @@ type ShellProps = { title?: string; path?: string; children: ReactNode; headExtr
 export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
   const fullTitle = title ? `${title} · ${site.name}` : site.meta.title
   return (
-    <div className={`font-root${path === '/' ? ' is-home' : ''} ${display.variable} ${body.variable}`}>
+    <div className={`font-root${path === '/' ? ' is-home' : ''} ${display.variable}`}>
       <Head>
         <title>{fullTitle}</title>
         <meta name="description" content={site.meta.description} />
@@ -35,9 +35,9 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-head on-dark">
         <div className="wrap">
-          <Link className="brand" href="/" aria-label={`${site.name}, home`}>
-            <span className="brand-full" aria-hidden="true">{site.name}</span>
-            <span className="brand-short" aria-hidden="true">{site.name.split(' ').map((w) => w[0]).join('')}</span>
+          <Link className="brand" href="/">
+            <span className="brand-full">{site.name}</span>
+            <span className="brand-short">{site.name.split(' ').map((w) => w[0]).join('')}<span className="sr-only"> ({site.name})</span></span>
           </Link>
           <nav aria-label="Main">
             <ul>
