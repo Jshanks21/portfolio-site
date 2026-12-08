@@ -58,7 +58,7 @@ const about = () => {
                 Hey there! I&apos;m Luis. I build AI agent systems for small businesses: systems that do the work, log what they did, and hand you the result to approve.
               </p>
               <p className='my-8 sm:font-medium'>
-                My proof is my own operation: Claude Code sessions that report to an approval hub I built, where almost everything they send, post or deploy waits for my sign-off.
+                My proof is my own operation: Claude Code sessions that report to an approval hub I built, where new work they send, post, spend or deploy waits for my sign-off; repeat work I&apos;ve approved once runs under standing approvals with checks.
               </p>
               <p className='sm:font-medium'>
                 Before agents, I co-founded MintGate as COO and software engineer, and before that I ran SEO and Google Ads for small businesses.
