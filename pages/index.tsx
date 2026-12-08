@@ -2,9 +2,7 @@ import Layout from '@/components/Layout'
 import Image from 'next/image'
 import heroPic from '@/public/images/profile/hero-lasers2.png'
 import AnimatedText from '@/components/AnimatedText'
-import { PolygonIcon, EthLogo, OptimismLogo } from '@/components/Icons'
 import HireMe from '@/components/HireMe'
-import arbLogo from '@/public/images/chains/arbitrum-logo.png'
 import Head from 'next/head'
 import TransitionEffect from '@/components/TransitionEffect'
 
@@ -49,12 +47,6 @@ export default function Home() {
         </Layout>
 
         <HireMe />
-        <div className='flex absolute right-8 bottom-8 justify-between space-x-32 invisible md:visible'>
-          <EthLogo className='!w-24' />
-          <PolygonIcon className='!w-24' />
-          <OptimismLogo className='!w-24' />
-          <Image src={arbLogo} alt="Arbitrum logo" className='!w-24' />
-        </div>
       </main>
     </>
   )
