@@ -9,7 +9,8 @@ import { mailHref } from '@/lib/mail'
 export function Hero() {
   const img = useRef<HTMLImageElement>(null)
   const src = useRef<HTMLSourceElement>(null)
-  // After the first paint, ask for the largest copy so the zoom stays sharp. The first paint keeps the small one.
+  // On the first scroll, ask for the largest copy so the zoom stays sharp. Not earlier: a browser stops
+  // measuring the largest paint at the first scroll, so the swap cannot count as a second, later paint.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!CSS.supports('animation-timeline: view()')) return
@@ -17,12 +18,8 @@ export function Hero() {
       if (src.current) src.current.sizes = '1100px'
       if (img.current) img.current.sizes = '1100px'
     }
-    const later = () => {
-      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(upgrade, { timeout: 3000 })
-      else setTimeout(upgrade, 1500)
-    }
-    if (document.readyState === 'complete') later()
-    else window.addEventListener('load', later, { once: true })
+    window.addEventListener('scroll', upgrade, { once: true, passive: true })
+    return () => window.removeEventListener('scroll', upgrade)
   }, [])
   return (
     <section className="handoff on-dark" aria-labelledby="hero-name">
