@@ -1,5 +1,5 @@
 // COPY. The source of these words is Founder Advisor's file:
-//   ~/code/founder-advisor/docs/research/sites-overhaul/luisegea-site.ts (copied at founder-advisor 9800b80, 2026-12-08).
+//   ~/code/founder-advisor/docs/research/sites-overhaul/luisegea-site.ts (copied at founder-advisor 61de2df, 2026-12-08).
 // Do not edit words here. Change them there, then run scripts/sync-words.sh.
 
 // Every word, number and link on luisegea.com lives in this file. Founder Advisor owns it; the video desk owns the
@@ -17,6 +17,15 @@ export type Project = { title: string; seed?: 'desk'; when: string; stack: strin
 export const site = {
   name: 'Luis Egea',
   role: 'Full-stack engineer · AI agent systems',
+  // First screen, decided as one set (12-08, after the outside review and the five-second test): pitch of 8 words or
+  // fewer, the audience line, one button and one link. The role line and location leave the first screen (role in
+  // meta and footer, location in the contact block). Hero reads these fields; it no longer splits the summary.
+  hero: {
+    pitch: 'I build AI agents that do real work.',
+    audience: 'For teams hiring an AI engineer, or businesses wanting agents built.',
+  },
+  // The short line above the office board (about 15 words; not a repeat of the board's legend).
+  statement: "My own business runs on these agents every day. Here's their recent work.",
   location: 'Las Vegas, NV (remote)',
   email: 'luis@alphasearch.tech',
   links: [
@@ -25,6 +34,7 @@ export const site = {
     { text: 'x.com/luisegea_ai', href: 'https://x.com/luisegea_ai', label: 'X' },
   ],
   resumePdf: '/resume.pdf',
+  emailSubject: 'From luisegea.com',
   meta: {
     title: 'Luis Egea · Full-stack engineer · AI agent systems',
     description:
@@ -36,7 +46,7 @@ export const site = {
 
   // The scoreboard on the home page. Each figure carries its source and date. Numbers from the resume unless noted.
   figures: [
-    { value: '52K+', label: 'HolyReels followers on four platforms, run on my agents', source: 'HolyReels, Zernio read Dec 7, 2026 (52,753)' },
+    { value: '5.2M+', label: 'views since March on HolyReels, a channel run on my agents', source: 'HolyReels desk, Zernio read Dec 8, 2026 (5,230,039 on posts published Mar 1 to Dec 8; a floor)' },
     { value: '7', label: 'Claude Code sessions logging their work to one approval hub', source: 'Ship or Quit, Dec 2026' },
     { value: '430', label: 'commits to Ship or Quit in its first year', source: 'git, Dec 8, 2025 to Dec 7, 2026' },
     { value: '$1.7M', label: 'raised as co-founder and COO of MintGate', source: 'MintGate (MintKudos Inc.)' },
@@ -51,7 +61,7 @@ export const site = {
     skills: 'Skills',
     path: 'The path here',
     contact: 'Work with me',
-    contactLine: 'Building with agents, or hiring someone who does? Write to me.',
+    contactLine: "Hiring for a full-stack role, or want agents built for your business? Email me what you're working on.",
   },
 
   skills: [

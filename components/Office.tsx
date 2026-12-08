@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { office } from '@/content/operation'
+import { site } from '@/content/site'
 import { useInView, usePrefersReducedMotion } from '@/lib/useInView'
 
 const STEP_MS = 2200
@@ -33,8 +34,16 @@ export function Office() {
       <div className="wrap">
         <div className="office-head">
           <h2 id="office-title" className="display">{office.title}</h2>
-          <p className="updated">{office.updated}</p>
+          <div className="office-meta">
+            <p className="updated">{office.updated}</p>
+            {!reduced && (
+              <button type="button" className="office-ctl" onClick={() => setPaused((p) => !p)}>
+                {paused ? office.play : office.pause}
+              </button>
+            )}
+          </div>
         </div>
+        <p className="lead display">{site.statement}</p>
         <p className="legend">{office.legend}</p>
         <div className="board">
           <ul className="desks" aria-label="Show the work of one desk">
@@ -72,13 +81,6 @@ export function Office() {
             ))}
           </aside>
         </div>
-        {!reduced && (
-          <div className="board-ctl">
-            <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
-              {paused ? office.play : office.pause}
-            </button>
-          </div>
-        )}
       </div>
     </section>
   )

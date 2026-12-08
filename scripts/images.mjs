@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 const jobs = [
   // The hero portrait: the largest paint. Widths for phone (1x/2x) and desktop.
-  { src: 'assets-src/portrait.jpg', name: 'portrait', widths: [420, 640, 900], avif: 50, webp: 70 },
+  { src: 'assets-src/portrait.jpg', name: 'portrait', widths: [420, 640, 900, 1100], avif: 50, webp: 70 },
   { src: 'assets-src/project-shiporquit.png', name: 'project-shiporquit', widths: [640, 1080], avif: 55, webp: 72, crop: [1440, 900] },
   { src: 'assets-src/project-acp.png', name: 'project-acp', widths: [640, 1080], avif: 55, webp: 72, crop: [1440, 900] },
 ]

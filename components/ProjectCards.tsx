@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { site } from '@/content/site'
 import { slug } from '@/lib/slug'
 
-// Three cards. HolyReels is shown as its number, not its videos (no religious imagery on this page, Dec 8).
+// Three cards. HolyReels is shown as its name in display type, not its videos (no religious imagery on this page, Dec 8).
 const IMAGES: Record<string, string> = {
   'Ship or Quit': 'project-shiporquit',
   'Alpha Search and AI Content Pipeline': 'project-acp',
@@ -10,7 +10,6 @@ const IMAGES: Record<string, string> = {
 
 export function ProjectCards() {
   const picks = site.projects.slice(0, 3)
-  const hrFigure = site.figures[0]
   return (
     <section className="projects" aria-labelledby="projects-title">
       <div className="wrap">
@@ -26,7 +25,7 @@ export function ProjectCards() {
                     <img src={`/img/${img}-640.webp`} srcSet={`/img/${img}-640.webp 640w, /img/${img}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 33vw" width={640} height={400} alt="" loading="lazy" decoding="async" />
                   </picture>
                 ) : (
-                  <div className="pstat" aria-hidden="true"><b>{hrFigure.value}</b><span>{hrFigure.label}</span></div>
+                  <div className="pstat" aria-hidden="true"><b>{p.title}</b></div>
                 )}
                 <div className="pbody">
                   <h3>{p.title}</h3>

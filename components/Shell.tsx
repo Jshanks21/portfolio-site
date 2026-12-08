@@ -2,7 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { site } from '@/content/site'
-import { display } from '@/lib/fonts'
+import { body, display } from '@/lib/fonts'
 import { mailHref } from '@/lib/mail'
 
 const NAV = [
@@ -18,7 +18,7 @@ type ShellProps = { title?: string; path?: string; children: ReactNode; headExtr
 export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
   const fullTitle = title ? `${title} · ${site.name}` : site.meta.title
   return (
-    <div className={display.variable}>
+    <div className={`font-root ${display.variable} ${body.variable}`}>
       <Head>
         <title>{fullTitle}</title>
         <meta name="description" content={site.meta.description} />
@@ -41,7 +41,7 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
               {NAV.map((n) => (
                 <li key={n.href} className="nav-text"><Link href={n.href}>{n.label}</Link></li>
               ))}
-              <li><a className="btn btn-outline" href={mailHref()}>{site.buttons.email}</a></li>
+              <li className="nav-mail"><a href={mailHref()}>{site.buttons.email}</a></li>
             </ul>
           </nav>
         </div>
@@ -49,8 +49,9 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
       <main id="main">{children}</main>
       <footer className="site-foot on-dark">
         <div className="wrap">
-          <span>{site.name} · {site.location}</span>
+          <span>{site.name} · {site.role}</span>
           <span>
+            {NAV.map((n) => <span key={n.href}><Link href={n.href}>{n.label}</Link> · </span>)}
             {site.links.map((l, i) => (
               <span key={l.href}>{i > 0 ? ' · ' : ''}<a href={l.href}>{l.label}</a></span>
             ))}
