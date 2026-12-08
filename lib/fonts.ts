@@ -14,8 +14,10 @@ export const display = Anybody({
 // where the system stack is Segoe UI on Windows, SF on a Mac and DejaVu on Linux.
 export const body = Archivo({
   subsets: ['latin'],
-  // optional: used only if it arrives within the first moments (it is preloaded, so it usually does);
-  // otherwise this visit keeps the size-matched fallback. Text never jumps and the largest paint never waits.
+  // optional and not preloaded: the first visit may keep the size-matched fallback; the font is cached for the
+  // next page. Text never jumps, and the largest paint (the photo) never shares the first moments with a font.
+  // Measured Dec 8: with the preload, largest paint was 1.59 to 1.65 s (median, phone); the budget is 1.5 s.
   display: 'optional',
+  preload: false,
   variable: '--font-body-face',
 })
