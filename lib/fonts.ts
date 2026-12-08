@@ -6,5 +6,7 @@ export const display = Anybody({
   subsets: ['latin'],
   axes: ['wdth'],
   display: 'swap',
+  // Not preloaded: the portrait is the largest paint and must get the bandwidth first.
+  preload: false,
   variable: '--font-display',
 })
