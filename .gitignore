@@ -36,3 +36,7 @@ next-env.d.ts
 
 # Image sources; scripts/images.mjs writes public/img from them
 assets-src/
+
+# Browser temp profiles that Lighthouse can leave here when run from WSL with a Windows TEMP
+C:*
+lighthouse.*
