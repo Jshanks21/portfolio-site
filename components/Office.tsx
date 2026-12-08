@@ -27,7 +27,19 @@ export function Office() {
 
   const pick = (d: string | null) => { setPicked(d); setActive(reduced ? -1 : 0) }
   const activeDesk = picked ?? (active >= 0 && shown[active] ? shown[active].desk : null)
-  const panel = office.lines.filter((l) => l.panel)
+  const panel = office.lines.filter((l) => l.panel && (!picked || l.desk === picked))
+  const list = useRef<HTMLOListElement>(null)
+
+  // Keep the playing line in view inside the capped list, without moving the page.
+  useEffect(() => {
+    const box = list.current
+    const row = box?.children[active] as HTMLElement | undefined
+    if (!box || !row) return
+    const top = row.offsetTop - box.offsetTop
+    if (top < box.scrollTop || top + row.offsetHeight > box.scrollTop + box.clientHeight) {
+      box.scrollTo({ top: Math.max(0, top - 8), behavior: reduced ? 'auto' : 'smooth' })
+    }
+  }, [active, reduced])
 
   return (
     <section ref={ref} className="office on-dark" aria-labelledby="office-title">
@@ -60,7 +72,7 @@ export function Office() {
               </li>
             ))}
           </ul>
-          <ol className="lines" aria-live="polite" aria-atomic="false">
+          <ol ref={list} className="lines" tabIndex={0} aria-label={office.title} aria-live="polite" aria-atomic="false">
             {shown.map((l, i) => (
               <li key={l.text} className={`line${i === active ? ' is-on' : ''}`}>
                 <span className="desk-name">{l.desk}</span>
@@ -70,16 +82,18 @@ export function Office() {
               </li>
             ))}
           </ol>
-          <aside className="panel" aria-labelledby="panel-title">
-            <h3 id="panel-title">{office.panelTitle}</h3>
-            {panel.map((l) => (
-              <div key={l.text} className="card">
-                <div className="meta"><span>{l.desk}</span><span>{l.date}</span></div>
-                <p>{l.text}</p>
-                <p className="tick"><span aria-hidden="true">✓ </span>{l.kind}</p>
-              </div>
-            ))}
-          </aside>
+          {panel.length > 0 && (
+            <aside className="panel" aria-labelledby="panel-title">
+              <h3 id="panel-title">{office.panelTitle}</h3>
+              {panel.map((l) => (
+                <div key={l.text} className="card">
+                  <div className="meta"><span>{l.desk}</span><span>{l.date}</span></div>
+                  <p>{l.text}</p>
+                  <p className="tick"><span aria-hidden="true">✓ </span>{l.kind}</p>
+                </div>
+              ))}
+            </aside>
+          )}
         </div>
       </div>
     </section>

@@ -1,12 +1,9 @@
 import Link from 'next/link'
 import { site } from '@/content/site'
 import { slug } from '@/lib/slug'
+import { PROJECT_IMAGES as IMAGES } from '@/lib/projectImages'
 
 // Three cards. HolyReels is shown as its name in display type, not its videos (no religious imagery on this page, Dec 8).
-const IMAGES: Record<string, string> = {
-  'Ship or Quit': 'project-shiporquit',
-  'Alpha Search and AI Content Pipeline': 'project-acp',
-}
 
 export function ProjectCards() {
   const picks = site.projects.slice(0, 3)

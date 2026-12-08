@@ -2,6 +2,7 @@ import { Shell } from '@/components/Shell'
 import { Contact } from '@/components/Contact'
 import { site, allBullets } from '@/content/site'
 import { slug } from '@/lib/slug'
+import { PROJECT_IMAGES } from '@/lib/projectImages'
 
 export default function Projects() {
   return (
@@ -11,7 +12,14 @@ export default function Projects() {
       </section>
       <div className="wrap prose">
         {site.projects.map((p) => (
-          <article key={p.title} id={slug(p.title)} style={{ scrollMarginTop: 90 }}>
+          <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] ? ' has-img' : ''}`} style={{ scrollMarginTop: 90 }}>
+            {PROJECT_IMAGES[p.title] && (
+              <picture className="proj-img">
+                <source type="image/avif" srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.avif 640w, /img/${PROJECT_IMAGES[p.title]}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
+                <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={`${p.title}, a screenshot`} loading="lazy" decoding="async" />
+              </picture>
+            )}
+            <div className="proj-text">
             <h2 className="display">{p.title}</h2>
             <p className="muted">{p.when}</p>
             <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
@@ -19,6 +27,7 @@ export default function Projects() {
             {p.links && (
               <p className="links">{p.links.map((l) => <a key={l.href} className="link" href={l.href}>{l.text}</a>)}</p>
             )}
+            </div>
           </article>
         ))}
       </div>

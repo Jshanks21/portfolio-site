@@ -18,7 +18,7 @@ type ShellProps = { title?: string; path?: string; children: ReactNode; headExtr
 export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
   const fullTitle = title ? `${title} · ${site.name}` : site.meta.title
   return (
-    <div className={`font-root ${display.variable} ${body.variable}`}>
+    <div className={`font-root${path === '/' ? ' is-home' : ''} ${display.variable} ${body.variable}`}>
       <Head>
         <title>{fullTitle}</title>
         <meta name="description" content={site.meta.description} />
@@ -39,9 +39,9 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
           <nav aria-label="Main">
             <ul>
               {NAV.map((n) => (
-                <li key={n.href} className="nav-text"><Link href={n.href}>{n.label}</Link></li>
+                <li key={n.href} className={`nav-text nav-${n.label.toLowerCase()}`}><Link href={n.href}>{n.label}</Link></li>
               ))}
-              <li className="nav-mail"><a href={mailHref()}>{site.buttons.email}</a></li>
+              <li><a className="btn btn-signal head-mail" href={mailHref()}>{site.buttons.email}</a></li>
             </ul>
           </nav>
         </div>

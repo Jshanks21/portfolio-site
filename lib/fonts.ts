@@ -14,6 +14,8 @@ export const display = Anybody({
 // where the system stack is Segoe UI on Windows, SF on a Mac and DejaVu on Linux.
 export const body = Archivo({
   subsets: ['latin'],
-  display: 'swap',
+  // optional: used only if it arrives within the first moments (it is preloaded, so it usually does);
+  // otherwise this visit keeps the size-matched fallback. Text never jumps and the largest paint never waits.
+  display: 'optional',
   variable: '--font-body-face',
 })

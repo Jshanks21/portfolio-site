@@ -12,7 +12,15 @@ export default function About() {
         </div>
       </section>
       <div className="wrap prose">
-        <p style={{ fontSize: 21 }}>{site.summary}</p>
+        <div className="about-intro">
+          <div className="about-arch">
+            <picture>
+              <source type="image/avif" srcSet="/img/portrait-420.avif 420w, /img/portrait-640.avif 640w" sizes="(max-width: 720px) 60vw, 300px" />
+              <img src="/img/portrait-420.webp" srcSet="/img/portrait-420.webp 420w, /img/portrait-640.webp 640w" sizes="(max-width: 720px) 60vw, 300px" width={420} height={629} alt={`${site.name}, smiling, in a white T-shirt`} decoding="async" />
+            </picture>
+          </div>
+          <p style={{ fontSize: 21 }}>{site.summary}</p>
+        </div>
         <h2 className="display">{site.sections.skills}</h2>
         <dl className="skills">
           {site.skills.map((s) => (
