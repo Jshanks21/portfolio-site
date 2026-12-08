@@ -1,11 +1,10 @@
 import Layout from '@/components/Layout'
 import Image from 'next/image'
+import Link from 'next/link'
+import { LinkArrow } from '@/components/Icons'
 import heroPic from '@/public/images/profile/hero-lasers2.png'
 import AnimatedText from '@/components/AnimatedText'
-import Link from 'next/link'
-import { LinkArrow, PolygonIcon, EthLogo, OptimismLogo } from '@/components/Icons'
 import HireMe from '@/components/HireMe'
-import arbLogo from '@/public/images/chains/arbitrum-logo.png'
 import Head from 'next/head'
 import TransitionEffect from '@/components/TransitionEffect'
 
@@ -14,7 +13,7 @@ export default function Home() {
     <>
       <Head>
         <title>Luis Egea | Home</title>
-        <meta name="description" content="Alpha Innovations is a software development company that provides software development services to clients." />
+        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
       </Head>
       <TransitionEffect />
       <main className='flex items-center w-full text-dark min-h-screen dark:text-light'>
@@ -34,7 +33,7 @@ export default function Home() {
             <div className='w-full flex flex-col items-center self-center text-center lg:w-1/2 '>
               <AnimatedText text='Turning Vision Into Reality With Code And Design.' className='!text-3xl !text-center sm:!text-4xl md:!text-5xl lg:!text-6xl lg:!text-left xl:!text-5xl 2xl:!text-6xl' />
               <p className='my-4 text-sm lg:text-xl font-medium lg:text-left'>
-                As a skilled full-stack developer, I am dedicated to turning ideas into innovative web applications. Explore my latest projects and articles, showcasing my expertise in React.js and web development.
+                I build AI agent systems that do real work: they do the task, log what they did, and hand the result to a person to approve. My own work runs on them every day.
               </p>
               <div className='flex items-center mt-2 self-center lg:self-start'>
                 <Link
@@ -59,12 +58,6 @@ export default function Home() {
         </Layout>
 
         <HireMe />
-        <div className='flex absolute right-8 bottom-8 justify-between space-x-32 invisible md:visible'>
-          <EthLogo className='!w-24' />
-          <PolygonIcon className='!w-24' />
-          <OptimismLogo className='!w-24' />
-          <Image src={arbLogo} alt="Arbitrum logo" className='!w-24' />
-        </div>
       </main>
     </>
   )

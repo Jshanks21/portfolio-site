@@ -101,7 +101,7 @@ const projects = () => {
     <>
       <Head >
         <title>Luis Egea | Projects</title>
-        <meta name="description" content="Alpha Innovations is a software development company that provides software development services to clients." />
+        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
       </Head>
       <TransitionEffect />
       <main className='flex w-full flex-col items-center justify-center'>

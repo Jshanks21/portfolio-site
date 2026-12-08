@@ -42,7 +42,7 @@ const about = () => {
     <>
       <Head>
         <title>Luis Egea | About</title>
-        <meta name="description" content="Alpha Innovations is a software development company that provides software development services to clients." />
+        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
       </Head>
       <TransitionEffect />
       <main className='flex w-full flex-col items-center justify-center dark:text-light'>
@@ -55,18 +55,13 @@ const about = () => {
               <h2 className='mb-4 text-lg font-bold uppercase text-dark/75 dark:text-light/75'>Biography</h2>
 
               <p className='sm:font-medium'>
-                Hey there! My name is Luis, a web3 developer and UI/UX designer with a passion for creating beautiful, functional,
-                and user-centered digital experiences. With 4 years of experience in the field. I am always looking for
-                new and innovative ways to bring my clients&apos; visions to life.
+                Hey there! I&apos;m Luis. I build AI agent systems for small businesses: systems that do the work, log what they did, and hand you the result to approve.
               </p>
               <p className='my-8 sm:font-medium'>
-                I believe that design is about more than just making things look pretty – it&apos;s about solving problems and
-                creating intuitive, enjoyable experiences for users.
+                My proof is my own operation: Claude Code sessions that report to an approval hub I built, where new work they send, post, spend or deploy waits for my sign-off; repeat work I&apos;ve approved once runs under standing approvals with checks.
               </p>
               <p className='sm:font-medium'>
-                Whether I&apos;m working on a website, mobile app, or
-                other digital product, I bring my commitment to design excellence and user-centered thinking to
-                every project I work on. I look forward to the opportunity to bring my skills and passion to your next project.
+                Before agents, I co-founded MintGate as COO and software engineer, and before that I ran SEO and Google Ads for small businesses.
               </p>
 
             </div>
