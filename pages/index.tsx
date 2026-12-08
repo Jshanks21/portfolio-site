@@ -1,5 +1,7 @@
 import Layout from '@/components/Layout'
 import Image from 'next/image'
+import Link from 'next/link'
+import { LinkArrow } from '@/components/Icons'
 import heroPic from '@/public/images/profile/hero-lasers2.png'
 import AnimatedText from '@/components/AnimatedText'
 import HireMe from '@/components/HireMe'
@@ -34,6 +36,15 @@ export default function Home() {
                 I build AI agent systems that do real work: they do the task, log what they did, and hand the result to a person to approve. My own work runs on them every day.
               </p>
               <div className='flex items-center mt-2 self-center lg:self-start'>
+                <Link
+                  href='/resume.pdf'
+                  target='_blank'
+                  className='flex items-center justify-center p-2 lg:p-6 px-4 lg:py-2 lg:mr-4 text-base lg:text-lg font-medium text-light bg-dark rounded-md hover:bg-light hover:text-dark border-2 border-solid border-transparent hover:border-dark dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light'
+                  download={true}
+                >
+                  Resume
+                  <LinkArrow className='w-5 ml-1' />
+                </Link>
                 <a
                   href='mailto:luis@alphasearch.tech'
                   target='_blank'
