@@ -12,16 +12,20 @@ export function Office() {
   const reduced = usePrefersReducedMotion()
   const [paused, setPaused] = useState(false)
   const [active, setActive] = useState(-1)
+  // A visitor can pick one desk to see only its lines; the play then runs through those lines.
+  const [picked, setPicked] = useState<string | null>(null)
+  const shown = office.lines.filter((l) => !picked || l.desk === picked)
   const playing = seen && !reduced && !paused
 
   useEffect(() => {
     if (!playing) return
     setActive((a) => (a < 0 ? 0 : a))
-    const id = window.setInterval(() => setActive((a) => (a + 1) % office.lines.length), STEP_MS)
+    const id = window.setInterval(() => setActive((a) => (a + 1) % shown.length), STEP_MS)
     return () => window.clearInterval(id)
-  }, [playing])
+  }, [playing, shown.length])
 
-  const activeDesk = active >= 0 ? office.lines[active].desk : null
+  const pick = (d: string | null) => { setPicked(d); setActive(reduced ? -1 : 0) }
+  const activeDesk = picked ?? (active >= 0 && shown[active] ? shown[active].desk : null)
   const panel = office.lines.filter((l) => l.panel)
 
   return (
@@ -33,13 +37,22 @@ export function Office() {
         </div>
         <p className="legend">{office.legend}</p>
         <div className="board">
-          <ul className="desks" aria-label="Desks">
+          <ul className="desks" aria-label="Show the work of one desk">
+            <li>
+              <button type="button" className={`desk${picked === null ? ' is-picked' : ''}`} aria-pressed={picked === null} onClick={() => pick(null)}>
+                <span className="dot dot-all" aria-hidden="true" />{office.allDesks}
+              </button>
+            </li>
             {office.desks.map((d) => (
-              <li key={d} className={`desk${d === activeDesk ? ' is-on' : ''}`}><span className="dot" aria-hidden="true" />{d}</li>
+              <li key={d}>
+                <button type="button" className={`desk${d === activeDesk ? ' is-on' : ''}${d === picked ? ' is-picked' : ''}`} aria-pressed={d === picked} onClick={() => pick(d === picked ? null : d)}>
+                  <span className="dot" aria-hidden="true" />{d}
+                </button>
+              </li>
             ))}
           </ul>
-          <ol className="lines">
-            {office.lines.map((l, i) => (
+          <ol className="lines" aria-live="polite" aria-atomic="false">
+            {shown.map((l, i) => (
               <li key={l.text} className={`line${i === active ? ' is-on' : ''}`}>
                 <span className="desk-name">{l.desk}</span>
                 <span className="kind">{l.kind}</span>

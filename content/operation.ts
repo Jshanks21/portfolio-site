@@ -14,6 +14,7 @@ export const office = {
   legend:
     "Each desk is an AI agent (a Claude Code session) working in its own project. New work waits for my sign-off; repeat work runs under rules I've approved once.",
   panelTitle: 'Signed off',
+  allDesks: 'All desks',
   pause: 'Pause',
   play: 'Play',
   desks: ['HolyReels', 'Founder Advisor', 'Ship'],
