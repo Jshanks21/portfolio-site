@@ -62,7 +62,7 @@ const Experience = () => {
           <Details
             position='Software Engineer & CEO'
             company='Alpha Search'
-            time='2023-Present'
+            time='2025-Present'
             address='Remote'
             work='Since 2025 I build AI agent systems for small businesses: content operations, lead research and internal tools.'
           />
