@@ -48,7 +48,7 @@ export const site = {
   figures: [
     { value: '5.2M+', label: 'views since March on HolyReels, a channel run on my agents', source: 'HolyReels desk, Zernio read Dec 8, 2026 (5,230,039 on posts published Mar 1 to Dec 8; a floor)' },
     { value: '7', label: 'Claude Code sessions logging their work to one approval hub', source: 'Ship or Quit, Dec 2026' },
-    { value: '430', label: 'commits to Ship or Quit in its first year', source: 'git, Dec 8, 2025 to Dec 7, 2026' },
+    { value: '429', label: 'commits to Ship or Quit in its first year', source: 'git, main branch, Dec 8, 2025 to Dec 7, 2026' },
     { value: '$1.7M', label: 'raised as co-founder and COO of MintGate', source: 'MintGate (MintKudos Inc.)' },
   ] as Figure[],
 
