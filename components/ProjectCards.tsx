@@ -1,0 +1,40 @@
+import Link from 'next/link'
+import { site } from '@/content/site'
+import { slug } from '@/lib/slug'
+import { PROJECT_IMAGES as IMAGES } from '@/lib/projectImages'
+
+// Three cards. HolyReels is shown as its name in display type, not its videos (no religious imagery on this page, Dec 8).
+
+export function ProjectCards() {
+  const picks = site.projects.slice(0, 3)
+  return (
+    <section className="projects" aria-labelledby="projects-title">
+      <div className="wrap">
+        <h2 id="projects-title">{site.sections.projects}</h2>
+        <div className="pcards">
+          {picks.map((p) => {
+            const img = IMAGES[p.title]
+            return (
+              <Link key={p.title} className="pcard" href={`/projects#${slug(p.title)}`}>
+                {img ? (
+                  <picture>
+                    <source type="image/avif" srcSet={`/img/${img}-640.avif 640w, /img/${img}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 33vw" />
+                    <img src={`/img/${img}-640.webp`} srcSet={`/img/${img}-640.webp 640w, /img/${img}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 33vw" width={640} height={400} alt="" loading="lazy" decoding="async" />
+                  </picture>
+                ) : (
+                  <div className="pstat" aria-hidden="true"><b>{p.title}</b></div>
+                )}
+                <div className="pbody">
+                  <h3>{p.title}</h3>
+                  <p className="when">{p.when}</p>
+                  <p className="stack">{p.stack.join(' · ')}</p>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+        <p className="more"><Link className="link" href="/projects">{site.buttons.projects}</Link></p>
+      </div>
+    </section>
+  )
+}

@@ -1,125 +1,48 @@
-import AnimatedText from '@/components/AnimatedText';
-import Layout from '@/components/Layout';
-import Head from 'next/head';
-import Image from 'next/image';
-import React, { useEffect, useRef } from 'react';
-import profilePic from '@/public/images/profile/cropped_profile.jpg'
-import { useInView, useMotionValue, useSpring } from 'framer-motion';
-import Skills from '@/components/Skills';
-import Experience from '@/components/Experience';
-import Education from '@/components/Education';
-import TransitionEffect from '@/components/TransitionEffect';
+import Head from 'next/head'
+import { Shell } from '@/components/Shell'
+import { Contact } from '@/components/Contact'
+import { site } from '@/content/site'
 
-const AnimatedNumbers = ({ value }: { value: number }) => {
-  const ref = useRef(null);
-
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: 3000 });
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (isInView) {
-      motionValue.set(value);
-    }
-  }, [isInView, value, motionValue]);
-
-  useEffect(() => {
-    springValue.on("change", (latest) => {
-      if (ref.current && latest.toFixed(0) <= value) {
-        (ref.current as any).innerHTML = Math.round(latest)
-      }
-    });
-
-  }, [value, springValue]);
-
+export default function About() {
   return (
-    <span ref={ref}></span>
-  );
-};
-
-const about = () => {
-  return (
-    <>
-      <Head>
-        <title>Luis Egea | About</title>
-        <meta name="description" content="Luis Egea builds AI agent systems that do real work and wait for a person&apos;s sign-off." />
-      </Head>
-      <TransitionEffect />
-      <main className='flex w-full flex-col items-center justify-center dark:text-light'>
-        <Layout className='pt-0 lg:pt-16'>
-          <AnimatedText text='Passion Fuels Purpose!' className='mb-8 lg:mb-16 text-4xl sm:text-6xl lg:text-7xl' />
-
-          <div className='w-full grid grid-cols-8 gap-8 sm:gap-12 md:gap-16'>
-
-            <div className='xl:col-span-3 col-span-8 lg:col-span-4 flex flex-col items-start justify-start order-2 xl:order-1'>
-              <h2 className='mb-4 text-lg font-bold uppercase text-dark/75 dark:text-light/75'>Biography</h2>
-
-              <p className='sm:font-medium'>
-                Hey there! I&apos;m Luis. I build AI agent systems for small businesses: systems that do the work, log what they did, and hand you the result to approve.
-              </p>
-              <p className='my-8 sm:font-medium'>
-                My proof is my own operation: Claude Code sessions that report to an approval hub I built, where new work they send, post, spend or deploy waits for my sign-off; repeat work I&apos;ve approved once runs under standing approvals with checks.
-              </p>
-              <p className='sm:font-medium'>
-                Before agents, I co-founded MintGate as COO and software engineer, and before that I ran SEO and Google Ads for small businesses.
-              </p>
-
-            </div>
-
-            <div className='xl:col-span-3 lg:col-span-4 col-span-8 relative h-max rounded-2xl border-2 border-solid border-dark bg-light p-8 dark:bg-dark dark:border-light order-1 xl:order-2'>
-
-              <div className='absolute top-0 -right-3 -z-10 w-[102%] h-[103%] rounded-[2rem] bg-dark dark:bg-light' />
-
-              <Image
-                src={profilePic}
-                alt='Alpha Innovations - Luis'
-                className='w-full h-auto rounded-2xl'
-                priority
-                sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-              />
-            </div>
-
-            <div className='col-span-8 xl:col-span-2 flex xl:flex-col flex-row lg:items-center justify-between order-3'>
-
-              <div className='flex flex-col items-center justify-center'>
-                <span className='inline-block font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl'>
-                  <AnimatedNumbers value={5} />+
-                </span>
-                <h2 className='font-medium capitalize text-dark/75 dark:text-light/75 text-sm sm:text-base md:text-lg lg:text-xl text-center mr-2'>
-                  satisfied clients
-                </h2>
-              </div>
-
-              <div className='flex flex-col items-center justify-center'>
-                <span className='inline-block font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl'>
-                  <AnimatedNumbers value={7} />+
-                </span>
-                <h2 className='font-medium capitalize text-dark/75 dark:text-light/75 text-sm sm:text-base md:text-lg lg:text-xl text-center mr-2'>
-                  projects completed
-                </h2>
-              </div>
-
-              <div className='flex flex-col items-center justify-center'>
-                <span className='inline-block font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl'>
-                  <AnimatedNumbers value={4} />+
-                </span>
-                <h2 className='font-medium capitalize text-dark/75 dark:text-light/75 text-sm sm:text-base md:text-lg lg:text-xl text-center'>
-                  years of epic experience
-                </h2>
-              </div>
-
-            </div>
-
+    <Shell title={site.sections.about} path="/about">
+      <section className="page-top on-dark">
+        <div className="wrap">
+          <h1 className="display">{site.sections.about}</h1>
+          <p>{site.role} · {site.location}</p>
+        </div>
+      </section>
+      <div className="wrap prose">
+        <div className="about-intro">
+          <div className="about-arch">
+            <Head>
+              {/* The portrait is this page's largest paint: ask for it before the fonts (as the home hero does). */}
+              <link rel="preload" as="image" type="image/avif" href="/img/portrait-420.avif" {...{ imagesrcset: '/img/portrait-420.avif 420w, /img/portrait-640.avif 640w', imagesizes: '(max-width: 720px) 60vw, 300px', fetchpriority: 'high' }} />
+            </Head>
+            <picture>
+              <source type="image/avif" srcSet="/img/portrait-420.avif 420w, /img/portrait-640.avif 640w" sizes="(max-width: 720px) 60vw, 300px" />
+              <img src="/img/portrait-420.webp" srcSet="/img/portrait-420.webp 420w, /img/portrait-640.webp 640w" sizes="(max-width: 720px) 60vw, 300px" width={420} height={629} alt={`${site.name}, smiling, in a white T-shirt`} {...{ fetchpriority: 'high' }} />
+            </picture>
           </div>
-
-          <Skills />
-          <Experience />
-          {/* <Education /> */}
-        </Layout>
-      </main>
-
-    </>
-  );
-};
-
-export default about;
+          <p style={{ fontSize: 21 }}>{site.summary}</p>
+        </div>
+        <h2 className="display">{site.sections.skills}</h2>
+        <dl className="skills">
+          {site.skills.map((s) => (
+            <div key={s.label}><dt>{s.label}</dt><dd>{s.items}</dd></div>
+          ))}
+        </dl>
+        <h2 className="display">{site.sections.path}</h2>
+        <ol className="timeline">
+          {site.experience.map((j) => (
+            <li key={j.org + j.when}>
+              <strong>{j.role}</strong>, {j.org}
+              <div className="muted">{j.when}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Contact />
+    </Shell>
+  )
+}
