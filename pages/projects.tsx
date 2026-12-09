@@ -4,6 +4,7 @@ import { Contact } from '@/components/Contact'
 import { site, allBullets } from '@/content/site'
 import { slug } from '@/lib/slug'
 import { PROJECT_ALT, PROJECT_IMAGES } from '@/lib/projectImages'
+import { PROJECT_FIGURES } from '@/lib/projectFigures'
 
 export default function Projects() {
   const first = site.projects.map((p) => PROJECT_IMAGES[p.title]).find(Boolean)
@@ -20,12 +21,22 @@ export default function Projects() {
       </section>
       <div className="wrap prose">
         {site.projects.map((p, idx) => (
-          <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] ? ' has-img' : ''}`} style={{ scrollMarginTop: 90 }}>
+          <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] || PROJECT_FIGURES[p.title] ? ' has-img' : ''}`} style={{ scrollMarginTop: 90 }}>
             {PROJECT_IMAGES[p.title] && (
               <picture className="proj-img">
                 <source type="image/avif" srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.avif 640w, /img/${PROJECT_IMAGES[p.title]}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
                 <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={PROJECT_ALT[p.title] ?? `${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
               </picture>
+            )}
+            {!PROJECT_IMAGES[p.title] && PROJECT_FIGURES[p.title] && (
+              <figure className="proj-figs">
+                <ul aria-label={PROJECT_FIGURES[p.title].label}>
+                  {PROJECT_FIGURES[p.title].figures.map((f) => (
+                    <li key={f.value}><b className="display">{f.value}</b><span>{f.text}</span></li>
+                  ))}
+                </ul>
+                <figcaption>{PROJECT_FIGURES[p.title].caption}</figcaption>
+              </figure>
             )}
             <div className="proj-text">
             <h2 className="display">{p.title}</h2>
