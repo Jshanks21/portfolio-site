@@ -14,7 +14,7 @@ export default function Projects() {
       {first && (
         <Head>
           {/* The first screenshot is this page's largest paint: ask for it before the later images and the font. */}
-          <link rel="preload" as="image" type="image/avif" href={`/img/${first}-640.avif`} {...{ imagesrcset: `/img/${first}-640.avif 640w, /img/${first}-1080.avif 1080w`, imagesizes: '(max-width: 900px) 92vw, 46vw', fetchpriority: 'high' }} />
+          <link rel="preload" as="image" type="image/avif" href={`/img/${first}-640.avif`} {...{ imagesrcset: `/img/${first}-640.avif 640w, /img/${first}-800.avif 800w, /img/${first}-1080.avif 1080w`, imagesizes: '(max-width: 900px) 92vw, 46vw', fetchpriority: 'high' }} />
         </Head>
       )}
       <section className="page-top on-dark">
@@ -26,8 +26,8 @@ export default function Projects() {
             {media(p.title) && (
               <figure className="proj-media">
                 <picture className="proj-img">
-                  <source type="image/avif" srcSet={`/img/${media(p.title)}-640.avif 640w, /img/${media(p.title)}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
-                  <img src={`/img/${media(p.title)}-640.webp`} srcSet={`/img/${media(p.title)}-640.webp 640w, /img/${media(p.title)}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={PROJECT_ALT[p.title] ?? `${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
+                  <source type="image/avif" srcSet={`/img/${media(p.title)}-640.avif 640w, /img/${media(p.title)}-800.avif 800w, /img/${media(p.title)}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
+                  <img src={`/img/${media(p.title)}-640.webp`} srcSet={`/img/${media(p.title)}-640.webp 640w, /img/${media(p.title)}-800.webp 800w, /img/${media(p.title)}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={PROJECT_ALT[p.title] ?? `${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
                 </picture>
                 {PROJECT_CAPTION[p.title] && <figcaption>{PROJECT_CAPTION[p.title]}</figcaption>}
               </figure>
