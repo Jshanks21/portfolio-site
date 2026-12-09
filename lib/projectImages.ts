@@ -2,4 +2,5 @@
 export const PROJECT_IMAGES: Record<string, string> = {
   'Ship or Quit': 'project-shiporquit',
   'Alpha Search and AI Content Pipeline': 'project-acp',
+  MintGate: 'project-mintgate',
 }
