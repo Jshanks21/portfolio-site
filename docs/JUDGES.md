@@ -49,6 +49,8 @@ A miss is reported as a miss.
   Bar: 95 or better in all four categories; largest paint under 1.5 s. SEO on the preview is capped by
   Netlify's noindex header, so SEO is also run on a local production build.
 - axe-core, WCAG 2.2 AA: 0 violations on every page at both widths.
+- Resume PDF (added Dec 8, after a draft title was found): `pdfinfo` on the served `/resume.pdf` shows a
+  Title with no draft words ("draft", "merged", "v2", a date), and the page count is the one Luis approved.
 - Header links (added Dec 8, after Resume was found hidden on phones): `scripts/check-nav.mjs <url>` must print
   PASS. Projects, About and Resume are visible in the header on `/`, `/projects`, `/about` and `/resume` at
   360, 390, 430 and 1440 px wide, at the top and after scrolling, and no page scrolls sideways. ("Email me" in
