@@ -275,6 +275,7 @@ a { color: inherit; }
 @media (max-width: 900px) { .proj.has-img { grid-template-columns: 1fr; gap: 20px; } }
 .proj-media { margin: 0; }
 .proj-media figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+.proj-media figcaption span { display: block; }
 /* About: the portrait in the arch, beside the summary */
 .about-intro { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: end; }
 .about-arch { border-radius: 999px 999px 0 0; overflow: hidden; background: var(--cobalt); aspect-ratio: 420 / 560; }

@@ -29,7 +29,7 @@ export default function Projects() {
                   <source type="image/avif" srcSet={`/img/${media(p.title)}-640.avif 640w, /img/${media(p.title)}-800.avif 800w, /img/${media(p.title)}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
                   <img src={`/img/${media(p.title)}-640.webp`} srcSet={`/img/${media(p.title)}-640.webp 640w, /img/${media(p.title)}-800.webp 800w, /img/${media(p.title)}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={PROJECT_ALT[p.title] ?? `${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
                 </picture>
-                {PROJECT_CAPTION[p.title] && <figcaption>{PROJECT_CAPTION[p.title]}</figcaption>}
+                {PROJECT_CAPTION[p.title] && <figcaption>{PROJECT_CAPTION[p.title].map((line) => <span key={line}>{line}</span>)}</figcaption>}
               </figure>
             )}
             <div className="proj-text">

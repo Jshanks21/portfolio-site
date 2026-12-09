@@ -5,9 +5,13 @@ export const PROJECT_ALT: Record<string, string> = {
   HolyReels: 'The HolyReels TikTok profile sorted by most popular: 22.6K followers, 177.4K likes, and its six most-watched videos, from 76K to 219K views.',
 }
 
-// Captions under a project image (Founder Advisor's words).
-export const PROJECT_CAPTION: Record<string, string> = {
-  HolyReels: 'HolyReels on TikTok, run on my agents: 22.6K of its 52K+ followers across four platforms. Dec 8, 2026.',
+// Captions under a project image, one entry per line (Founder Advisor's words). HolyReels: the view counts are
+// here as text because in the six-video screenshot they are under 5 px high (measured Dec 8).
+export const PROJECT_CAPTION: Record<string, string[]> = {
+  HolyReels: [
+    'HolyReels on TikTok, run on my agents: 22.6K of its 52K+ followers across four platforms.',
+    'Most-watched: 219K, 194K, 106K, 102K, 82K and 76K views (Dec 8, 2026).',
+  ],
 }
 
 // Images for the Projects page only. The home page keeps HolyReels as its name in display type (no religious
