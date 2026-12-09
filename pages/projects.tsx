@@ -21,7 +21,7 @@ export default function Projects() {
       </section>
       <div className="wrap prose">
         {site.projects.map((p, idx) => (
-          <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] || PROJECT_FIGURES[p.title] ? ' has-img' : ''}`} style={{ scrollMarginTop: 90 }}>
+          <article key={p.title} id={slug(p.title)} className={`proj${PROJECT_IMAGES[p.title] || PROJECT_FIGURES[p.title] ? ' has-img' : ''}${idx % 2 ? ' media-right' : ''}`} style={{ scrollMarginTop: 90 }}>
             {PROJECT_IMAGES[p.title] && (
               <picture className="proj-img">
                 <source type="image/avif" srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.avif 640w, /img/${PROJECT_IMAGES[p.title]}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
