@@ -1,12 +1,20 @@
+import Head from 'next/head'
 import { Shell } from '@/components/Shell'
 import { Contact } from '@/components/Contact'
 import { site, allBullets } from '@/content/site'
 import { slug } from '@/lib/slug'
-import { PROJECT_IMAGES } from '@/lib/projectImages'
+import { PROJECT_ALT, PROJECT_IMAGES } from '@/lib/projectImages'
 
 export default function Projects() {
+  const first = site.projects.map((p) => PROJECT_IMAGES[p.title]).find(Boolean)
   return (
     <Shell title={site.sections.projects} path="/projects">
+      {first && (
+        <Head>
+          {/* The first screenshot is this page's largest paint: ask for it before the later images and the font. */}
+          <link rel="preload" as="image" type="image/avif" href={`/img/${first}-640.avif`} {...{ imagesrcset: `/img/${first}-640.avif 640w, /img/${first}-1080.avif 1080w`, imagesizes: '(max-width: 900px) 92vw, 46vw', fetchpriority: 'high' }} />
+        </Head>
+      )}
       <section className="page-top on-dark">
         <div className="wrap"><h1 className="display">{site.sections.projects}</h1></div>
       </section>
@@ -16,7 +24,7 @@ export default function Projects() {
             {PROJECT_IMAGES[p.title] && (
               <picture className="proj-img">
                 <source type="image/avif" srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.avif 640w, /img/${PROJECT_IMAGES[p.title]}-1080.avif 1080w`} sizes="(max-width: 900px) 92vw, 46vw" />
-                <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={`${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
+                <img src={`/img/${PROJECT_IMAGES[p.title]}-640.webp`} srcSet={`/img/${PROJECT_IMAGES[p.title]}-640.webp 640w, /img/${PROJECT_IMAGES[p.title]}-1080.webp 1080w`} sizes="(max-width: 900px) 92vw, 46vw" width={640} height={400} alt={PROJECT_ALT[p.title] ?? `${p.title}, a screenshot`} {...(idx === 0 ? { fetchpriority: 'high' } : { loading: 'lazy' as const, decoding: 'async' as const })} />
               </picture>
             )}
             <div className="proj-text">
