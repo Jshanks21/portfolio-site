@@ -1,0 +1,21 @@
+# Luis Egea
+
+> Luis Egea builds AI agent systems that do real work and wait for a person's sign-off. Full-stack engineer; co-founded MintGate ($1.7M raised).
+
+## Pages
+- [Home](https://luisegea.com/)
+- [About](https://luisegea.com/about)
+- [Selected projects](https://luisegea.com/projects)
+- [Resume](https://luisegea.com/resume)
+
+## Documents
+- [Resume (PDF)](https://luisegea.com/resume.pdf)
+- [How I run coding agents (PDF, one page)](https://luisegea.com/how-i-run-coding-agents.pdf): the setup, five opinions each from something that broke, and what isn't solved
+
+## Contact
+- [LinkedIn](https://www.linkedin.com/in/luis-egea/)
+- [GitHub](https://github.com/Jshanks21)
+
+## Optional
+- [Alpha Search](https://alphasearch.tech/)
+- [AI Content Pipeline](https://www.aicontentpipeline.com/)
