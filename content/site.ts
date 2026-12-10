@@ -1,5 +1,5 @@
 // COPY. The source of these words is Founder Advisor's file:
-//   ~/code/founder-advisor/docs/research/sites-overhaul/luisegea-site.ts (copied at founder-advisor 61de2df, 2026-12-08).
+//   ~/code/founder-advisor/docs/research/sites-overhaul/luisegea-site.ts (copied at founder-advisor cc22ec2, 2026-12-09).
 // Do not edit words here. Change them there, then run scripts/sync-words.sh.
 
 // Every word, number and link on luisegea.com lives in this file. Founder Advisor owns it; the video desk owns the
@@ -7,8 +7,8 @@
 // Founder Advisor's version, Tue Dec 8 (FA-180): seeded by the video desk from site-resume-merged.html at 07b1e40;
 // desk labels kept as words of this office; summary and description carry his 12-08 sign-off wording.
 // Facts and sources: founder-advisor docs/research/sites-overhaul/luisegea-content-brief-2026-12-08.md.
-// Ship or Quit is the approval hub (its README: "an agent-first operating hub"); the Base Sepolia staking dApp is a
-// separate older project on aicontentpipeline.com/luis and is not Ship or Quit.
+// Ship or Quit is the approval hub (its README: "an agent-first operating hub") since Aug 2026. From Dec 2025 to Jul 2026
+// the same repo was a Base Sepolia staking dApp, the one aicontentpipeline.com/luis still lists (git, 12-09).
 
 export type Figure = { value: string; label: string; source: string; seed?: 'desk' }
 export type Job = { org: string; orgNote?: string; role: string; when: string; where?: string; bullets: string[]; links?: { text: string; href: string }[] }
@@ -75,7 +75,7 @@ export const site = {
     {
       org: 'Alpha Search LLC', orgNote: '(dba AI Content Pipeline)', role: 'Founder and engineer', when: 'Jan 2025 to now', where: 'Las Vegas, NV · remote',
       bullets: [
-        "Built, with Claude Code, Ship or Quit: an approval hub (TypeScript, Next.js, Postgres on Supabase; about 430 commits since Dec 2025). Seven Claude Code sessions (six desks, each in its own repo, and one that coordinates them) log their work there with the commit. New work they send, post, spend or deploy waits there for my release; repeat work I've approved once, like a post series or a templated email, runs under standing approvals with checks.",
+        "Built, with Claude Code, Ship or Quit: an approval hub (TypeScript, Next.js, Postgres on Supabase; about 430 commits since Dec 2025, the hub since Aug 2026). Seven Claude Code sessions (six desks, each in its own repo, and one that coordinates them) log their work there with the commit. New work they send, post, spend or deploy waits there for my release; repeat work I've approved once, like a post series or a templated email, runs under standing approvals with checks.",
         'Put the rules that must not slip into hooks that check a command before it runs: a pre-push secret scan, and a guard that refuses an approval request whose verification line is too thin to name a check. Made the email send script fail closed: an approval with options unlocks only the option I picked.',
         'Made "done" mean read back: an email counts as sent only when it is found in the Sent folder by its Message-ID, and a post only when the scheduler\'s API returns it.',
         'Run HolyReels, a Catholic content channel with 52K+ followers, on the same agents: they draft, format and schedule posts to four platforms and report on the results.',
