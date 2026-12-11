@@ -81,6 +81,19 @@ a { color: inherit; }
   .site-head nav a:not(.btn) { display: inline-block; padding-block: 12px; }
   .site-head .head-mail { padding: 7px 11px; font-size: 13.5px; }
 }
+/* The name and the links never touch (SOQ-145 dark review, Dec 11: at 360 px the gap was 0). */
+.site-head .wrap { gap: 16px; }
+@media (max-width: 400px) and (min-width: 371px) {
+  .site-head nav ul { gap: 9px; }
+  .site-head nav a { font-size: 13.5px; }
+  .site-head .head-mail { padding: 6px 10px; font-size: 13px; }
+}
+@media (max-width: 370px) {
+  .site-head .wrap { gap: 12px; }
+  .site-head nav ul { gap: 7px; }
+  .site-head nav a { font-size: 13px; }
+  .site-head .head-mail { padding: 6px 9px; font-size: 12.5px; }
+}
 
 /* ===== Hero: direction C, and the hand-off into the office ===== */
 .handoff { position: relative; background: var(--cobalt); color: var(--paper); height: 100svh; min-height: 620px; }
