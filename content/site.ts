@@ -38,11 +38,11 @@ export const site = {
   meta: {
     title: 'Luis Egea · Full-stack engineer · AI agent systems',
     description:
-      "Luis Egea builds AI agent systems that do real work and wait for a person's sign-off. Full-stack engineer; co-founded MintGate ($1.7M raised).",
+      "Luis Egea is a full-stack TypeScript engineer who runs his business on Claude Code agents through an approval hub he built, where new work waits for his sign-off. Co-founded MintGate ($1.7M raised).",
   },
 
   summary:
-    "I build AI agent systems that do real work, and I run my own business on them: the agents do the task and log it, new work waits for my sign-off, and repeat work runs under rules I've approved once. Before agents I co-founded MintGate as COO and engineer ($1.7M raised), and before that taught myself to code while running SEO and Google Ads for small businesses.",
+    "Full-stack TypeScript engineer and former co-founder of MintGate ($1.7M raised). I run my own business on Claude Code agents through an approval hub I built, where new work they send, post, spend or deploy waits for my sign-off.",
 
   // The scoreboard on the home page. Each figure carries its source and date. Numbers from the resume unless noted.
   figures: [
@@ -73,23 +73,24 @@ export const site = {
 
   experience: [
     {
-      org: 'Alpha Search LLC', orgNote: '(dba AI Content Pipeline)', role: 'Founder and engineer', when: 'Jan 2025 to now', where: 'Las Vegas, NV · remote',
+      org: 'Alpha Search LLC', role: 'Founder and engineer', when: 'Jan 2025 to now', where: 'Las Vegas, NV · remote',
       bullets: [
-        "Built, with Claude Code, Ship or Quit: an approval hub (TypeScript, Next.js, Postgres on Supabase; about 430 commits since Dec 2025, the hub since Aug 2026). Seven Claude Code sessions (six desks, each in its own repo, and one that coordinates them) log their work there with the commit. New work they send, post, spend or deploy waits there for my release; repeat work I've approved once, like a post series or a templated email, runs under standing approvals with checks.",
-        'Put the rules that must not slip into hooks that check a command before it runs: a pre-push secret scan, and a guard that refuses an approval request whose verification line is too thin to name a check. Made the email send script fail closed: an approval with options unlocks only the option I picked.',
-        'Made "done" mean read back: an email counts as sent only when it is found in the Sent folder by its Message-ID, and a post only when the scheduler\'s API returns it.',
+        "Built, with Claude Code, Ship or Quit: an approval hub (TypeScript, Next.js, Postgres on Supabase; about 430 commits since Dec 2025, the hub since Aug 2026). Seven Claude Code sessions report to it, and in one week (Dec 3 to 9, 2026) they closed 60 logged tasks. New work they send, post, spend or deploy waits there for my release; repeat work I've approved once, like a post series or a templated email, runs on its own with scripted checks.",
+        'Put the rules that must not slip into hooks that check commands before they run: one scans for leaked secrets before every git push and blocks the push if it finds one, one blocks paid image and video generation calls (Fal, Kie) that skip the cost check or repeat in a loop, and one rejects an approval request too short to say what was checked.',
+        "The email script won't send unless it can confirm I approved those emails; if it can't check, it sends nothing. It confirms each send by finding it in my Sent folder (over IMAP, by its Message-ID), and counts a post as booked only when the scheduler's API returns it.",
         'Run HolyReels, a Catholic content channel with 52K+ followers, on the same agents: they draft, format and schedule posts to four platforms and report on the results.',
-        'Alpha Search offers small businesses the same kind of system: content operations, lead research and internal tools.',
+        'Alpha Search offers small businesses the same kind of system: content operations, lead research and internal tools. Built the website audiocrispevents.com (2025) for AudioCrisp Events, a Kansas wedding DJ and photo booth business.',
       ],
     },
     {
-      org: 'MintGate', orgNote: '(MintKudos Inc.), later Thrive Together', role: 'Co-founder, COO and Software Engineer', when: 'Jul 2020 to Nov 2024', where: 'Remote',
+      org: 'MintGate', orgNote: '(MintKudos Inc.)', role: 'Co-founder, COO and Software Engineer', when: 'Jul 2020 to Nov 2024', where: 'Remote',
       bullets: [
-        'Met my co-founders in the genesis Gitcoin Kernel cohort (summer 2020), joined the Tachyon Accelerator that fall (as DFAME, our name before MintGate), and incorporated MintKudos, MintGate\'s parent company. Raised $1.7M with our CEO; led investor relations.',
+        'Raised $1.7M with our CEO and led investor relations; with the team, shipped three versions of the product: NFT content gating, a token-gated membership platform, and a white-label NFT storefront for creators and brands.',
         'Co-built token gating for ERC-20, ERC-721 and ERC-1155 tokens, and lazy-minted NFTs on the Rarible Protocol; deployed our ERC-1155 contracts on Ethereum and represented MintGate in the Rarible DAO, which gave us a grant.',
-        'Built the front end with the team (React, Next.js, Ethers.js, Tailwind) and reviewed and tested back-end changes (Express, PostgreSQL). Shipped three versions: NFT content gating, a token-gated membership platform, and a white-label NFT storefront for creators and brands.',
+        'Built the front end with the team (React, Next.js, Ethers.js, Tailwind) and reviewed and tested back-end changes (Express, PostgreSQL).',
         'Wrote articles on token gating and NFTs and edited the weekly project updates.',
         'In 2023 we rebranded as Thrive Together, a network to help local communities connect, and tested it in Ann Arbor, MI. I also led our first AI prototypes (Stable Diffusion, ComfyUI), the start of the work I do now.',
+        "Met my co-founders in the genesis Gitcoin Kernel cohort (summer 2020), joined the Tachyon Accelerator that fall (as DFAME, our name before MintGate), and incorporated MintKudos, MintGate's parent company.",
       ],
     },
     {
