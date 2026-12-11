@@ -29,7 +29,8 @@ export function Shell({ title, path = '/', children, headExtra }: ShellProps) {
         <meta property="og:url" content={`${SITE_URL}${path}`} />
         <meta property="og:image" content={`${SITE_URL}/og.png`} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="theme-color" content="#1f3bff" />
+        <meta name="theme-color" content="#1f3bff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#080b20" media="(prefers-color-scheme: dark)" />
         {headExtra}
       </Head>
       <a className="skip" href="#main">Skip to content</a>

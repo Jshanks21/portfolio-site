@@ -81,6 +81,19 @@ a { color: inherit; }
   .site-head nav a:not(.btn) { display: inline-block; padding-block: 12px; }
   .site-head .head-mail { padding: 7px 11px; font-size: 13.5px; }
 }
+/* The name and the links never touch (SOQ-145 dark review, Dec 11: at 360 px the gap was 0). */
+.site-head .wrap { gap: 16px; }
+@media (max-width: 400px) and (min-width: 371px) {
+  .site-head nav ul { gap: 9px; }
+  .site-head nav a { font-size: 13.5px; }
+  .site-head .head-mail { padding: 6px 10px; font-size: 13px; }
+}
+@media (max-width: 370px) {
+  .site-head .wrap { gap: 12px; }
+  .site-head nav ul { gap: 7px; }
+  .site-head nav a { font-size: 13px; }
+  .site-head .head-mail { padding: 6px 9px; font-size: 12.5px; }
+}
 
 /* ===== Hero: direction C, and the hand-off into the office ===== */
 .handoff { position: relative; background: var(--cobalt); color: var(--paper); height: 100svh; min-height: 620px; }
@@ -282,3 +295,31 @@ a { color: inherit; }
 .about-arch { border-radius: 999px 999px 0 0; overflow: hidden; background: var(--cobalt); aspect-ratio: 420 / 560; }
 .about-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
 @media (max-width: 720px) { .about-intro { grid-template-columns: 1fr; gap: 24px; } .about-arch { width: 60vw; } }
+
+/* ===== Dark mode: option B "Midnight, blue as the light" (SOQ-145, Luis picked B on Dec 11, approval 27b260bd).
+   Today's cobalt look stays the light mode; the visitor's own device setting picks. The field goes to a
+   blue-black, and the real cobalt returns only as light: the hero glow, the arch, the picked desk, the stat
+   card, the timeline and the contact glow. Text pairs are 9.6:1 or more; cobalt on midnight (2.9:1) is used for shapes only. ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cobalt: #080b20;
+    --cobalt-deep: #04060f;
+    --ink-soft: #b4b9e0;
+    --line-light: rgba(251, 251, 248, 0.12);
+    --night: #0d1130;
+    --night-card: #161b44;
+    --blue: #1f3bff;
+  }
+  body { background: var(--night); color: var(--paper); }
+  :focus-visible { outline-color: var(--signal); }
+  .fig { border-top-color: var(--paper); }
+  .pcard, .proj-img, .prose .chips li { background: var(--night-card); }
+  .stage { background: radial-gradient(ellipse 70% 60% at 50% 62%, rgba(31, 59, 255, 0.55), var(--cobalt) 70%); }
+  .arch, .about-arch, .pcard .pstat { background: var(--blue); }
+  .timeline { border-left-color: var(--blue); }
+  .timeline li::before { background: var(--blue); }
+  .desk.is-picked { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+  .desk.is-picked .dot { box-shadow: inset 0 0 0 1.5px var(--paper); }
+  .contact { background: radial-gradient(ellipse 80% 70% at 15% 30%, rgba(31, 59, 255, 0.45), var(--cobalt) 70%); }
+}
