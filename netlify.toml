@@ -4,3 +4,9 @@
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Netlify serves .webmanifest as application/octet-stream; name the type so phones read it as a manifest (SOQ-151).
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
