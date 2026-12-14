@@ -14,15 +14,15 @@ export const PROJECT_CAPTION: Record<string, string[]> = {
   ],
 }
 
-// Images for the Projects page only. The home page keeps HolyReels as its name in display type (no religious
-// imagery on the home page, Dec 8). HolyReels: Luis's own screenshot of the TikTok profile, Dec 8 2026, cropped to
-// the profile and the first row of six videos; the owner buttons are blacked out.
-export const PROJECT_PAGE_IMAGES: Record<string, string> = {
-  HolyReels: 'project-holyreels',
-}
+// Images for the Projects page only (none at present; every image is on both pages).
+export const PROJECT_PAGE_IMAGES: Record<string, string> = {}
 
+// Images on the home page cards and the Projects page. HolyReels: Luis's own screenshot of the TikTok profile,
+// Dec 8 2026, cropped to the profile and the first row of six videos; the owner buttons are blacked out. On the
+// home page since Dec 14, by Luis's choice (SOQ-174); before that the home card showed the name only.
 export const PROJECT_IMAGES: Record<string, string> = {
   'Ship or Quit': 'project-shiporquit',
+  HolyReels: 'project-holyreels',
   'Alpha Search and AI Content Pipeline': 'project-acp',
   MintGate: 'project-mintgate',
 }
