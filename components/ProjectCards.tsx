@@ -3,7 +3,7 @@ import { site } from '@/content/site'
 import { slug } from '@/lib/slug'
 import { PROJECT_IMAGES as IMAGES } from '@/lib/projectImages'
 
-// Three cards. HolyReels is shown as its name in display type, not its videos (no religious imagery on this page, Dec 8).
+// Three cards, each with its screenshot. A project with no screenshot shows its name in display type.
 
 export function ProjectCards() {
   const picks = site.projects.slice(0, 3)
