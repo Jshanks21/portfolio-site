@@ -9,7 +9,7 @@ export const PROJECT_ALT: Record<string, string> = {
 // here as text because in the six-video screenshot they are under 5 px high (measured Dec 8).
 export const PROJECT_CAPTION: Record<string, string[]> = {
   HolyReels: [
-    'HolyReels on TikTok, run on my agents: 22.6K of its 52K+ followers across four platforms.',
+    'HolyReels on TikTok, run on AI automation I built: 22.6K of its 52K+ followers across four platforms.',
     'Most-watched: 219K, 194K, 106K, 102K, 82K and 76K views (Dec 8, 2026).',
   ],
 }

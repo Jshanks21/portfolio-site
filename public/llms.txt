@@ -10,7 +10,7 @@
 
 ## Documents
 - [Resume (PDF)](https://luisegea.com/resume.pdf)
-- [How I run coding agents (PDF, one page)](https://luisegea.com/how-i-run-coding-agents.pdf): the setup, five opinions each from something that broke, and what isn't solved
+- [How I run coding agents (PDF, one page)](https://luisegea.com/how-i-run-coding-agents.pdf): the setup, five opinions each from something that broke, and the latest fix
 
 ## Contact
 - [LinkedIn](https://www.linkedin.com/in/luis-egea/)
